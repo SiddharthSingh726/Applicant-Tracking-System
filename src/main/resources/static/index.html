@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATS Web App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <header class="topbar glass">
+    <div class="container topbar-inner">
+      <div class="brand-wrap">
+        <h1>ATS Studio</h1>
+        <p>Smart hiring workflow workspace</p>
+      </div>
+      <div id="userBar" class="user-bar"></div>
+    </div>
+  </header>
+
+  <main class="container shell">
+    <section id="authSection" class="auth-layout">
+      <article class="hero-card glass">
+        <p class="hero-kicker">Web Application</p>
+        <h2>Interactive Applicant Tracking Dashboard</h2>
+        <p>
+          Manage candidates, resumes, jobs, and ranking results from one visual workspace.
+          Sign in to continue or register a new account.
+        </p>
+        <div class="hero-quick">
+          <div>
+            <strong>Candidate Demo</strong>
+            <span>candidate@ats.local / password123</span>
+          </div>
+          <div>
+            <strong>Recruiter Demo</strong>
+            <span>recruiter@ats.local / password123</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="auth-card glass">
+        <div class="auth-tabs">
+          <button id="showLoginBtn" class="tab-btn active" type="button">Login</button>
+          <button id="showRegisterBtn" class="tab-btn" type="button">Register</button>
+        </div>
+
+        <form id="loginForm" class="form auth-form">
+          <label>Email
+            <input type="email" name="email" required value="candidate@ats.local">
+          </label>
+          <label>Password
+            <input type="password" name="password" required value="password123">
+          </label>
+          <button type="submit" class="btn-primary">Login to Workspace</button>
+        </form>
+
+        <form id="registerForm" class="form auth-form hidden">
+          <label>Full Name (candidate only)
+            <input type="text" name="fullName" placeholder="Optional">
+          </label>
+          <label>Email
+            <input type="email" name="email" required>
+          </label>
+          <label>Password
+            <input type="password" name="password" required>
+          </label>
+          <label>Role
+            <select name="role" required>
+              <option value="CANDIDATE">CANDIDATE</option>
+              <option value="RECRUITER">RECRUITER</option>
+            </select>
+          </label>
+          <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+      </article>
+    </section>
+
+    <section id="appSection" class="app-layout hidden">
+      <aside class="side-nav glass">
+        <h3>Workspace</h3>
+        <button class="nav-btn active" data-panel="jobsPanel" type="button">Jobs Board</button>
+        <button id="candidateNavBtn" class="nav-btn hidden" data-panel="candidatePanel" type="button">Candidate Desk</button>
+        <button id="recruiterNavBtn" class="nav-btn hidden" data-panel="recruiterPanel" type="button">Recruiter Desk</button>
+      </aside>
+
+      <div class="main-stage">
+        <div id="alerts" class="alerts"></div>
+
+        <section id="jobsPanel" class="panel glass">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Overview</p>
+              <h2>Jobs Board</h2>
+            </div>
+            <div class="search-wrap">
+              <input id="jobSearchInput" type="text" placeholder="Search by title, company, or skill...">
+            </div>
+          </div>
+          <div id="jobsTableWrap"></div>
+        </section>
+
+        <section id="candidatePanel" class="panel glass hidden">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Candidate Workspace</p>
+              <h2>Profile, Resume, Recommendations</h2>
+            </div>
+          </div>
+
+          <div class="grid two-col">
+            <article class="inner-card">
+              <h3>Candidate Profile</h3>
+              <form id="candidateProfileForm" class="form">
+                <label>Full Name <input type="text" name="fullName"></label>
+                <label>Phone <input type="text" name="phone"></label>
+                <label>Education <textarea name="education" rows="2"></textarea></label>
+                <label>Experience Summary <textarea name="experienceSummary" rows="3"></textarea></label>
+                <label>Skills (comma separated) <textarea name="skillsText" rows="2"></textarea></label>
+                <button type="submit" class="btn-primary">Save Profile</button>
+              </form>
+            </article>
+
+            <article class="inner-card">
+              <h3>Resume Upload</h3>
+              <form id="resumeUploadForm" class="form" enctype="multipart/form-data">
+                <label>Upload Resume (.pdf/.docx/.txt)
+                  <input id="resumeFileInput" type="file" name="file" accept=".pdf,.docx,.txt" required>
+                </label>
+                <p id="resumeFileHint" class="muted">No file selected.</p>
+                <button type="submit" class="btn-primary">Upload and Parse</button>
+              </form>
+              <div id="latestResumeInfo" class="info-box"></div>
+            </article>
+          </div>
+
+          <div class="grid two-col">
+            <article class="inner-card">
+              <h3>Top Recommendations</h3>
+              <div id="recommendationsWrap"></div>
+              <div id="aiSuggestionOutput" class="info-box">Select \"AI Advice\" on a recommended job to generate resume tips.</div>
+            </article>
+            <article class="inner-card">
+              <h3>Applications</h3>
+              <div id="applicationsWrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="recruiterPanel" class="panel glass hidden">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Recruiter Workspace</p>
+              <h2>Create Jobs and Inspect Matches</h2>
+            </div>
+          </div>
+
+          <div class="grid two-col">
+            <article class="inner-card">
+              <h3>Create Job</h3>
+              <form id="createJobForm" class="form">
+                <label>Title <input type="text" name="title" required></label>
+                <label>Description <textarea name="description" rows="4" required></textarea></label>
+                <label>Required Skills <input type="text" name="requiredSkills" placeholder="java, spring boot, sql"></label>
+                <label>Existing Company ID (optional) <input type="number" name="companyId"></label>
+                <label>New Company Name (optional) <input type="text" name="companyName"></label>
+                <button type="submit" class="btn-primary">Create Job</button>
+              </form>
+            </article>
+
+            <article class="inner-card">
+              <h3>Your Jobs</h3>
+              <div id="recruiterJobsWrap"></div>
+            </article>
+          </div>
+
+          <article class="inner-card">
+            <h3>Job Matches</h3>
+            <div id="matchesWrap">Select a recruiter job to view ranked candidates.</div>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="loadingLayer" class="loading-layer hidden" aria-live="polite" aria-busy="true">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <p id="loadingTitle">Loading...</p>
+      <small>Please wait while we process your request.</small>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
